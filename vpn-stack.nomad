@@ -90,7 +90,7 @@ EOF
       driver = "docker"
 
       config {
-        image = "lscr.io/linuxserver/qbittorrent:latest"
+        image = "lscr.io/linuxserver/qbittorrent@sha256:8a95510cd4879f620f429d289cc0f8a6c2e8fb60c2763d86803db0645843453a"
         ports = ["qbit"]
         volumes = [
           "/mnt/storage/qbittorrent/config:/config",
@@ -115,12 +115,10 @@ EOF
           "traefik.http.routers.qbittorrent.tls.certresolver=letsencrypt"
         ]
         check {
-            type     = "script"
-            name     = "qbit-health"
-            command  = "/bin/sh"
-            args     = ["-c", "curl -f http://localhost:8080 || exit 1"]
-            interval = "60s"
-            timeout  = "15s"
+            type     = "tcp"
+            interval = "10s"
+            timeout  = "2s"
+            port     = "qbit"
         }
       }
 
@@ -161,12 +159,10 @@ EOF
           "traefik.http.routers.sabnzbd.tls.certresolver=letsencrypt"
         ]
         check {
-            type     = "script"
-            name     = "sabnzbd-health"
-            command  = "/bin/sh"
-            args     = ["-c", "curl -f http://localhost:8090 || exit 1"]
-            interval = "60s"
-            timeout  = "15s"
+            type     = "tcp"
+            interval = "10s"
+            timeout  = "2s"
+            port     = "sabnzbd"
         }
       }
 
